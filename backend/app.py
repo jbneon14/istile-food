@@ -1,0 +1,55 @@
+import os
+from flask import Flask
+from flask_cors import CORS
+from flask_jwt_extended import JWTManager
+from flask_migrate import Migrate
+from dotenv import load_dotenv
+
+from models import db
+from routes import register_blueprints
+from seed import seed_data
+
+load_dotenv()
+
+
+def create_app():
+    app = Flask(__name__)
+
+    db_url = os.getenv("DATABASE_URL", "sqlite:///istile_food.db")
+    if db_url.startswith("postgres://"):
+        db_url = db_url.replace("postgres://", "postgresql://", 1)
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = db_url
+    app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+    app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY", "dev-secret")
+
+    db.init_app(app)
+    Migrate(app, db)
+    JWTManager(app)
+
+    origins = [
+        os.getenv("FRONTEND_STUDENT_URL", "http://localhost:5173"),
+        os.getenv("FRONTEND_ADMIN_URL", "http://localhost:5174"),
+        os.getenv("FRONTEND_KITCHEN_URL", "http://localhost:5175"),
+    ]
+    CORS(
+        app,
+        origins=origins,
+        supports_credentials=True,
+        allow_headers=["Content-Type", "Authorization"],
+        methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+    )
+
+    register_blueprints(app)
+
+    with app.app_context():
+        db.create_all()
+        seed_data()
+
+    return app
+
+
+app = create_app()
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)

@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0B1224;
+  color: #F1F5F9;
+  font: 15px/1.5 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* === LOGIN KITCHEN === */
+.login-screen {
+  min-height: 100vh; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 0%, #0B2568 0%, #0B1224 60%);
+  padding: 20px;
+}
+.login-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px; padding: 36px;
+  max-width: 400px; width: 100%;
+  backdrop-filter: blur(20px);
+}
+.kitchen-logo { font-size: 48px; text-align: center; margin-bottom: 12px; }
+.login-card h1 { color: white; text-align: center; font-size: 24px; margin-bottom: 6px; }
+.login-card .muted { color: #94A3B8; text-align: center; margin-bottom: 24px; }
+.login-card label { color: #CBD5E1; font-size: 13px; font-weight: 700; display: block; margin-bottom: 4px; }
+.login-card input {
+  width: 100%; padding: 12px 14px; border: 1.5px solid rgba(255,255,255,.15);
+  border-radius: 10px; font: inherit; margin-bottom: 14px;
+  background: rgba(0,0,0,.3); color: white;
+}
+.login-card input:focus { outline: none; border-color: #38BDF8; }
+.login-card .primary {
+  background: #38BDF8; color: #0B1224; border: 0;
+  border-radius: 10px; padding: 13px; font-weight: 800;
+  cursor: pointer; transition: all .2s;
+}
+.login-card .primary:hover { background: #7DD3FC; }
+.login-card .error {
+  background: rgba(214,28,46,.15); color: #FCA5A5;
+  padding: 12px; border-radius: 10px; margin-bottom: 12px;
+  font-size: 13px; border-left: 4px solid #D61C2E;
+}
+.login-card .notice {
+  background: rgba(56,189,248,.08); color: #7DD3FC;
+  padding: 12px; border-radius: 10px; font-size: 13px;
+  border-left: 4px solid #38BDF8;
+}
+.login-card code { background: rgba(0,0,0,.3); padding: 2px 6px; border-radius: 4px; }
+
+/* === KITCHEN SCREEN === */
+.kitchen-screen { min-height: 100vh; padding: 24px; }
+/* === LAYOUT CUISINE === */
+.kitchen-main {
+    padding: 24px;
+    min-height: calc(100vh - 100px); /* laisse de la place pour header + footer */
+  }
+  .kitchen-main-no-header {
+    padding: 24px;
+    min-height: calc(100vh - 60px);
+  }
+  
+  .kitchen-footer {
+    text-align: center;
+    color: #64748B;
+    font-size: 12px;
+    padding: 20px;
+    border-top: 1px solid rgba(255,255,255,.06);
+    margin-top: 24px;
+  }
+  
+  /* === HEADER CUISINE === */
+  .kitchen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    background: rgba(11, 18, 36, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid rgba(56, 189, 248, .2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  
+  .brand-container {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .kitchen-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: #38BDF8;
+    letter-spacing: -.5px;
+    line-height: 1;
+  }
+  .kitchen-sub {
+    font-size: 13px;
+    color: #94A3B8;
+    margin-top: 4px;
+  }
+  
+  .kitchen-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  
+  .clock {
+    font-size: 26px;
+    font-weight: 800;
+    color: #F1F5F9;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums; /* évite que l'heure "saute" chaque seconde */
+  }
+  
+  .logout-btn {
+    background: rgba(214, 28, 46, .15);
+    color: #FCA5A5;
+    border: 1px solid rgba(214, 28, 46, .3);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all .2s;
+  }
+  .logout-btn:hover {
+    background: rgba(214, 28, 46, .25);
+    transform: translateY(-1px);
+  }
+  
+  /* === GRILLE DES COMMANDES === */
+  .kitchen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  
+  .empty-kitchen {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 80px 20px;
+    color: #94A3B8;
+  }
+  .empty-kitchen p {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 12px 0;
+  }
+  
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .kitchen-header {
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 18px;
+    }
+    .kitchen-header-actions {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .kitchen-title { font-size: 20px; }
+    .clock { font-size: 22px; }
+    .kitchen-main { padding: 16px; }
+  }
+
+/* Loading screen */
+.loading-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #0B1224;
+    color: #94A3B8;
+    font-size: 15px;
+    gap: 16px;
+  }
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(56,189,248,.2);
+    border-top-color: #38BDF8;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  /* Onglets cuisine */
+.kitchen-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.kitchen-tabs .tab {
+  background: rgba(255,255,255,.08);
+  color: #94A3B8;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 800;
+  border: 1px solid rgba(255,255,255,.1);
+}
+.kitchen-tabs .tab.active {
+  background: #38BDF8;
+  color: #0B1224;
+  border-color: #38BDF8;
+}
+.kitchen-grid-container {
+  padding: 0 24px 24px;
+}

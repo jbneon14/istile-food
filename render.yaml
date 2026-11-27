@@ -1,0 +1,63 @@
+databases:
+  - name: istile-db
+    databaseName: istile_food
+    user: istile_user
+    plan: free
+
+services:
+  - type: web
+    name: istile-backend
+    env: python
+    plan: free
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: istile-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_STUDENT_URL
+        value: https://istile-student.onrender.com
+      - key: FRONTEND_ADMIN_URL
+        value: https://istile-admin.onrender.com
+      - key: FRONTEND_KITCHEN_URL
+        value: https://istile-kitchen.onrender.com
+
+  - type: web
+    name: istile-student
+    env: static
+    plan: free
+    rootDir: frontend-student
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  - type: web
+    name: istile-admin
+    env: static
+    plan: free
+    rootDir: frontend-admin
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  - type: web
+    name: istile-kitchen
+    env: static
+    plan: free
+    rootDir: frontend-kitchen
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

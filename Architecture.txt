@@ -1,0 +1,73 @@
+istile-food/
+├── .gitignore
+├── render.yaml
+├── README.md
+│
+├── backend/
+│   ├── .env.example
+│   ├── Procfile
+│   ├── requirements.txt
+│   ├── app.py
+│   ├── models.py
+│   ├── auth.py
+│   ├── seed.py
+│   └── routes/
+│       ├── __init__.py
+│       ├── auth.py
+│       ├── menu.py
+│       ├── orders.py
+│       ├── kitchen.py
+│       └── admin.py
+│
+├── frontend-student/          # Port 5173
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── index.html
+│   └── src/
+│       ├── main.jsx
+│       ├── App.jsx
+│       ├── api.js
+│       ├── styles.css
+│       ├── context/AuthContext.jsx
+│       ├── components/
+│       │   ├── Layout.jsx
+│       │   ├── ProtectedRoute.jsx
+│       │   └── StatusBadge.jsx
+│       └── pages/
+│           ├── Login.jsx
+│           ├── Register.jsx
+│           ├── StudentMenu.jsx
+│           └── StudentOrders.jsx
+│
+├── frontend-admin/            # Port 5174
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── index.html
+│   └── src/
+│       ├── main.jsx
+│       ├── App.jsx
+│       ├── api.js
+│       ├── styles.css
+│       ├── context/AuthContext.jsx
+│       ├── components/
+│       │   ├── Layout.jsx
+│       │   ├── ProtectedRoute.jsx
+│       │   └── StatusBadge.jsx
+│       └── pages/
+│           ├── LoginAdmin.jsx
+│           ├── AdminDashboard.jsx
+│           └── AdminMenu.jsx
+│
+└── frontend-kitchen/          # Port 5175
+    ├── package.json
+    ├── vite.config.js
+    ├── index.html
+    └── src/
+        ├── main.jsx
+        ├── App.jsx
+        ├── api.js
+        ├── styles.css
+        ├── context/AuthContext.jsx
+        └── pages/
+            ├── LoginKitchen.jsx
+            └── KitchenDashboard.jsx
