@@ -3,41 +3,41 @@ from models import db, User, Category, Product
 
 
 def seed_data():
-    if User.query.filter_by(login="neon_jb").first():
-        return
-
     # --- Admin / Responsable ---
-    manager = User(
-        last_name="NEON",
-        first_name="JB",
-        phone="600000001",
-        login="neon_jb",
-        role="manager",
-    )
-    manager.set_password(os.getenv("MANAGER_INIT_PASSWORD", "tuparsougrando"))
-    db.session.add(manager)
+    if not User.query.filter_by(login="neon_jb").first():
+        manager = User(
+            last_name="NEON",
+            first_name="JB",
+            phone="657482183",
+            login="neon_jb",
+            role="manager",
+        )
+        manager.set_password(os.getenv("MANAGER_INIT_PASSWORD", "tuparsougrando"))
+        db.session.add(manager)
 
     # --- Cuisinier ---
-    cook = User(
-        last_name="Cuisine",
-        first_name="Chef",
-        phone="600000002",
-        login="cuisinier",
-        role="cook",
-    )
-    cook.set_password(os.getenv("COOK_INIT_PASSWORD", "istile-refectoire"))
-    db.session.add(cook)
+    if not User.query.filter_by(login="cuisinier").first():
+        cook = User(
+            last_name="Cuisine",
+            first_name="Chef",
+            phone="600000002",
+            login="cuisinier",
+            role="cook",
+        )
+        cook.set_password(os.getenv("COOK_INIT_PASSWORD", "istile-refectoire"))
+        db.session.add(cook)
 
     # --- Étudiant démo ---
-    student = User(
-        last_name="Etudiant",
-        first_name="Demo",
-        phone="650000000",
-        login="etudiant",
-        role="student",
-    )
-    student.set_password("etudiant123")
-    db.session.add(student)
+    if not User.query.filter_by(login="etudiant").first():
+        student = User(
+            last_name="Etudiant",
+            first_name="Demo",
+            phone="650000000",
+            login="etudiant",
+            role="student",
+        )
+        student.set_password("etudiant123")
+        db.session.add(student)
 
     # --- Menu initial ---
     data = {
@@ -69,11 +69,21 @@ def seed_data():
             ("Thé", 200),
         ],
     }
+
     for idx, (cat_name, items) in enumerate(data.items()):
-        cat = Category(name=cat_name, order_index=idx, active=True)
-        db.session.add(cat)
-        db.session.flush()
+        # ✅ On vérifie si la catégorie existe déjà
+        cat = Category.query.filter_by(name=cat_name).first()
+        if not cat:
+            cat = Category(name=cat_name, order_index=idx, active=True)
+            db.session.add(cat)
+            db.session.flush()
+
         for pname, price in items:
-            db.session.add(Product(category_id=cat.id, name=pname, price=price, available=True))
+            # ✅ On vérifie si le produit existe déjà
+            existing = Product.query.filter_by(category_id=cat.id, name=pname).first()
+            if not existing:
+                db.session.add(Product(
+                    category_id=cat.id, name=pname, price=price, available=True
+                ))
 
     db.session.commit()

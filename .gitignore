@@ -5,6 +5,8 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+instance/
+*.db
 .env
 
 # Node
@@ -20,5 +22,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-.env
-.env.local
+# Frontend env
+frontend-student/.env
+frontend-admin/.env
+frontend-kitchen/.env

@@ -15,7 +15,7 @@ export default function Account() {
     if (form.newPassword.length < 8) return setErr('Minimum 8 caractères.')
     try {
       await api.changePassword(form.oldPassword, form.newPassword)
-      setMsg('Mot de passe modifié. Déconnectez-vous pour vous reconnecter.')
+      setMsg('Mot de passe modifié avec succès.')
       setForm({ oldPassword: '', newPassword: '', confirm: '' })
     } catch (e) { setErr(e.message) }
   }
@@ -23,7 +23,7 @@ export default function Account() {
   return (
     <div className="panel narrow">
       <h1>Mon compte</h1>
-      <p className="muted">{user.firstName} {user.lastName} — {user.role === 'manager' ? 'Responsable' : user.role === 'cook' ? 'Cuisinier' : 'Étudiant'}</p>
+      <p className="muted">{user.firstName} {user.lastName} — Responsable</p>
       <hr />
       <h2>Changer mon mot de passe</h2>
       <form onSubmit={submit}>

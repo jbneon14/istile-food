@@ -6,6 +6,7 @@ import Register from './pages/Register'
 import StudentMenu from './pages/StudentMenu'
 import StudentOrders from './pages/StudentOrders'
 import StudentLoans from './pages/StudentLoans'
+import Account from './pages/Account'
 
 export default function App() {
   return (
@@ -16,8 +17,8 @@ export default function App() {
         <Route path="/menu" element={<ProtectedRoute role="student"><StudentMenu /></ProtectedRoute>} />
         <Route path="/orders" element={<ProtectedRoute role="student"><StudentOrders /></ProtectedRoute>} />
         <Route path="/loans" element={<ProtectedRoute role="student"><StudentLoans /></ProtectedRoute>} />
+        <Route path="/account" element={<ProtectedRoute role="student"><Account /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/login" replace />} />
-        <Route path="/account" element={<ProtectedRoute><Account /></ProtectedRoute>} />
       </Routes>
     </Layout>
   )

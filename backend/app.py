@@ -32,19 +32,19 @@ def create_app():
         os.getenv("FRONTEND_ADMIN_URL", "http://localhost:5174"),
         os.getenv("FRONTEND_KITCHEN_URL", "http://localhost:5175"),
     ]
-    CORS(
-        app,
-        origins=origins,
-        supports_credentials=True,
-        allow_headers=["Content-Type", "Authorization"],
-        methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
-    )
+    CORS(app, origins=origins, supports_credentials=True,
+         allow_headers=["Content-Type", "Authorization"],
+         methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"])
 
     register_blueprints(app)
 
+    # Initialisation DB au démarrage (une seule fois)
     with app.app_context():
-        db.create_all()
-        seed_data()
+        try:
+            db.create_all()
+            seed_data()
+        except Exception as e:
+            print(f"DB init warning: {e}")
 
     return app
 

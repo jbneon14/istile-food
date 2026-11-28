@@ -11,7 +11,7 @@ export default function Layout({ children }) {
       <header>
         <div className="top">
           <div className="brand-container">
-          <img src="/logo-istile.png" alt="ISTILE" className="logo-mark" />
+          <img src="/logo-istile.png" alt="ISTILE" className="brand-logo" />
             <div>
               <div className="brand">ISTILE <span>Admin</span></div>
               <div className="tag">Espace Responsable · Cafétéria</div>

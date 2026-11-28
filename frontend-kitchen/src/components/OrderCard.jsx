@@ -1,4 +1,3 @@
-// frontend-kitchen/src/components/OrderCard.jsx
 import StatusBadge from './StatusBadge'
 
 export default function OrderCard({ order, onStatusChange }) {
@@ -32,18 +31,12 @@ export default function OrderCard({ order, onStatusChange }) {
 
       <div className="kitchen-actions">
         {isNew && (
-          <button
-            className="btn-prep"
-            onClick={() => onStatusChange(order.id, 'En préparation')}
-          >
+          <button className="btn-prep" onClick={() => onStatusChange(order.id, 'En préparation')}>
             ▶ Commencer la préparation
           </button>
         )}
         {isPrep && (
-          <button
-            className="btn-ready"
-            onClick={() => onStatusChange(order.id, 'Prête')}
-          >
+          <button className="btn-ready" onClick={() => onStatusChange(order.id, 'Prête')}>
             ✓ Marquer comme Prête
           </button>
         )}

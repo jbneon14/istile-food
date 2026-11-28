@@ -17,6 +17,10 @@ async function request(path, opts = {}) {
 export const api = {
   login: (login, password) => request('/auth/login', { method: 'POST', body: JSON.stringify({ login, password }) }),
   me: () => request('/auth/me'),
+  changePassword: (oldPassword, newPassword) => request('/auth/change-password', {
+    method: 'PATCH',
+    body: JSON.stringify({ oldPassword, newPassword }),
+  }),
   adminOrders: (params = '') => request(`/admin/orders${params}`),
   updateStatus: (id, status) => request(`/admin/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
   updatePayment: (id, payload) => request(`/admin/orders/${id}/payment`, { method: 'PATCH', body: JSON.stringify(payload) }),
@@ -29,12 +33,11 @@ export const api = {
   dashboardStats: () => request('/admin/stats'),
   adminLoans: () => request('/admin/loans'),
   adminSettleLoan: (id) => request(`/admin/loans/${id}/settle`, { method: 'PATCH' }),
-  changePassword: (oldPassword, newPassword) => request('/auth/change-password', {
-    method: 'PATCH',
-    body: JSON.stringify({ oldPassword, newPassword }),
-  }),
   adminUsers: () => request('/admin/users'),
-adminCreateUser: (payload) => request('/admin/users', { method: 'POST', body: JSON.stringify(payload) }),
-adminToggleUser: (id) => request(`/admin/users/${id}/toggle`, { method: 'PATCH' }),
-adminResetPassword: (id, newPassword) => request(`/admin/users/${id}/reset-password`, { method: 'PATCH', body: JSON.stringify({ newPassword }) }),
+  adminCreateUser: (payload) => request('/admin/users', { method: 'POST', body: JSON.stringify(payload) }),
+  adminToggleUser: (id) => request(`/admin/users/${id}/toggle`, { method: 'PATCH' }),
+  adminResetPassword: (id, newPassword) => request(`/admin/users/${id}/reset-password`, {
+    method: 'PATCH',
+    body: JSON.stringify({ newPassword }),
+  }),
 }

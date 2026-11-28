@@ -43,14 +43,12 @@ header {
   gap: 20px; flex-wrap: wrap;
 }
 .brand-container { display: flex; align-items: center; gap: 14px; }
-.logo-mark {
-    width: 52px; height: 52px;
-    object-fit: contain;
-    background: white;
-    border-radius: 12px;
-    padding: 4px;
-    box-shadow: 0 4px 14px rgba(0,0,0,.15);
-  }
+/* Logo image officiel (pas de .logo-mark texte) */
+.brand-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
 .brand { font-size: 22px; font-weight: 900; letter-spacing: -.5px; line-height: 1; }
 .brand span { color: var(--istile-gold); }
 .tag { font-size: 12px; opacity: .85; margin-top: 4px; }
@@ -67,7 +65,7 @@ button, .tab {
   border: 0; border-radius: 10px; padding: 11px 18px;
   font-weight: 700; cursor: pointer; font: inherit;
   transition: all .2s; text-decoration: none; display: inline-flex;
-  align-items: center; gap: 6px;
+  align-items: center; justify-content: center; gap: 6px;
 }
 .tab { background: transparent; color: rgba(255,255,255,.85); }
 .tab:hover { background: rgba(255,255,255,.1); color: white; }
@@ -193,9 +191,134 @@ footer {
   padding: 30px 20px;
 }
 
+/* ============================================================
+   PAGE DE CONNEXION & INSCRIPTION : tout centré + filigrane + œil
+   ============================================================ */
+.login-page {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.login-card {
+  position: relative;
+  z-index: 2;
+  padding: 32px 28px 36px;
+  text-align: center;
+}
+
+/* 🔹 Tout le texte centré */
+.login-card h1,
+.login-card h2,
+.login-card p,
+.login-card .muted,
+.login-card .small,
+.login-card a,
+.login-card label {
+  text-align: center;
+  display: block;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.login-card label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.login-card input,
+.login-card select {
+  margin: 0 0 14px;
+  text-align: left; /* les champs restent alignés à gauche pour la saisie */
+}
+
+/* 🔹 Filigrane en arrière-plan */
+.login-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.08;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--istile-blue);
+  text-align: center;
+  user-select: none;
+}
+.watermark-title { font-size: 48px; margin-bottom: 12px; }
+.watermark-line  { font-size: 28px; }
+
+/* 🔹 Champ mot de passe + œil */
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.password-field input {
+  width: 100%;
+  margin: 0;
+  padding-right: 46px;
+}
+.eye-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  border-radius: 6px;
+  transition: background .15s;
+}
+.eye-btn:hover { background: rgba(0,0,0,.05); }
+
+/* 🔹 Bouton de connexion centré, pleine largeur, bien espacé */
+.login-card .primary,
+.login-card button[type="submit"] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 28px auto 0;
+  padding: 16px 18px;
+  font-size: 16px;
+  font-weight: 800;
+  border-radius: 12px;
+  letter-spacing: .3px;
+  text-align: center;
+}
+
+/* 🔹 Lien inscription centré */
+.login-card .small a {
+  color: var(--istile-blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+.login-card .small a:hover { text-decoration: underline; }
+
+/* === RESPONSIVE === */
 @media (max-width: 800px) {
   .layout { grid-template-columns: 1fr; }
   .products { grid-template-columns: 1fr; }
   .panel { padding: 20px; }
   h1 { font-size: 24px; }
+  .watermark-title { font-size: 32px; }
+  .watermark-line  { font-size: 20px; }
+  .brand-logo { height: 38px; }
 }
