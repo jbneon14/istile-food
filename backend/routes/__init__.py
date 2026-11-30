@@ -11,4 +11,4 @@ def register_blueprints(app):
     app.register_blueprint(orders_bp)
     app.register_blueprint(kitchen_bp)
     app.register_blueprint(admin_bp)
-    app.register_blueprint(loans_bp)
+    app.register_blueprint(loans_bp)    

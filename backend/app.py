@@ -28,13 +28,16 @@ def create_app():
     JWTManager(app)
 
     origins = [
-        os.getenv("FRONTEND_STUDENT_URL", "http://localhost:5173"),
-        os.getenv("FRONTEND_ADMIN_URL", "http://localhost:5174"),
-        os.getenv("FRONTEND_KITCHEN_URL", "http://localhost:5175"),
+        os.getenv("FRONTEND_STUDENT_URL"),
+        os.getenv("FRONTEND_ADMIN_URL"),
+        os.getenv("FRONTEND_KITCHEN_URL"),
     ]
-    CORS(app, origins=origins, supports_credentials=True,
-         allow_headers=["Content-Type", "Authorization"],
-         methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"])
+
+     origins = [o for o in origins if o is not None]
+
+        CORS(app, origins=origins, supports_credentials=True,
+            allow_headers=["Content-Type", "Authorization"],
+            methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"])
 
     register_blueprints(app)
 
