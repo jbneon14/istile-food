@@ -1,24 +1,20 @@
 {
-  "name": "ISTILE Food",
-  "short_name": "ISTILE",
-  "description": "Application de commande de la cafétéria ISTILE.",
+  "name": "ISTILE Food Admin",
+  "short_name": "ISTILE Admin",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4F7FB",
   "theme_color": "#123BB8",
-  "orientation": "portrait",
   "icons": [
     {
-      "src": "/web-app-manifest-192x192.png",
+      "src": "/logo-istile.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     },
     {
-      "src": "/web-app-manifest-512x512.png",
+      "src": "/logo-istile.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
