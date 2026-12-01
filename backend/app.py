@@ -16,6 +16,7 @@ def create_app():
     app = Flask(__name__)
 
     db_url = os.getenv("DATABASE_URL", "sqlite:///istile_food.db")
+    # Render fournit parfois des URLs commençant par postgres://
     if db_url.startswith("postgres://"):
         db_url = db_url.replace("postgres://", "postgresql://", 1)
 
@@ -27,21 +28,26 @@ def create_app():
     Migrate(app, db)
     JWTManager(app)
 
+    # Récupération des URLs des frontends depuis les variables d'environnement
     origins = [
         os.getenv("FRONTEND_STUDENT_URL"),
         os.getenv("FRONTEND_ADMIN_URL"),
         os.getenv("FRONTEND_KITCHEN_URL"),
     ]
+    
+    # On nettoie la liste pour enlever les None (si une variable manque)
+    origins = [o for o in origins if o is not None]
 
-     origins = [o for o in origins if o is not None]
-
-        CORS(app, origins=origins, supports_credentials=True,
-            allow_headers=["Content-Type", "Authorization"],
-            methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"])
+    CORS(
+        app,
+        origins=origins,
+        supports_credentials=True,
+        allow_headers=["Content-Type", "Authorization"],
+        methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+    )
 
     register_blueprints(app)
 
-    # Initialisation DB au démarrage (une seule fois)
     with app.app_context():
         try:
             db.create_all()
@@ -54,5 +60,7 @@ def create_app():
 
 app = create_app()
 
+# Point d'entrée pour le développement local (Render utilisera Gunicorn)
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=True)
