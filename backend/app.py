@@ -16,9 +16,12 @@ def create_app():
     app = Flask(__name__)
 
     db_url = os.getenv("DATABASE_URL", "sqlite:///istile_food.db")
-    # Render fournit parfois des URLs commençant par postgres://
-    if db_url.startswith("postgres://"):
-        db_url = db_url.replace("postgres://", "postgresql://", 1)
+if db_url.startswith("postgres://"):
+    db_url = db_url.replace("postgres://", "postgresql://", 1)
+    
+# Si on est sur PostgreSQL, on force le pilote psycopg (version 3)
+if db_url.startswith("postgresql://"):
+    db_url = db_url.replace("postgresql://", "postgresql+psycopg://", 1)
 
     app.config["SQLALCHEMY_DATABASE_URI"] = db_url
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
