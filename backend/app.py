@@ -15,13 +15,10 @@ load_dotenv()
 def create_app():
     app = Flask(__name__)
 
-    db_url = os.getenv("DATABASE_URL", "sqlite:///istile_food.db")
+   db_url = os.getenv("DATABASE_URL", "sqlite:///istile_food.db")
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
-    
-# Si on est sur PostgreSQL, on force le pilote psycopg (version 3)
-if db_url.startswith("postgresql://"):
-    db_url = db_url.replace("postgresql://", "postgresql+psycopg://", 1)
+# On ne touche pas à postgresql://, SQLAlchemy 2.0 utilisera psycopg2 par défaut
 
     app.config["SQLALCHEMY_DATABASE_URI"] = db_url
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
